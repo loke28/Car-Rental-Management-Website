@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Check Availability</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-image: url('./bg.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+    .availability-details {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    .car-preview {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .car-preview img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0px 0px 8px rgba(0,0,0,0.2);
+    }
+    .price-tag {
+      font-size: 18px;
+      color: #cc3030;
+      margin-top: 10px;
+    }
+    .confirm-button {
+      margin-top: 20px;
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .confirm-button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="availability-details">
+    <h2>Booking Availability Details</h2>
+    <div id="output"></div>
+    <div class="car-preview" id="carPreview"></div>
+    <button class="confirm-button" onclick="confirmBooking()">Confirm Booking</button>
+  </div>
+
+  <script>
+  function displayBooking() {
+    const b = JSON.parse(localStorage.getItem("booking"));
+    if (!b) return;
+
+    const pickupDate = new Date(b.pickup);
+    const dropDate = new Date(b.drop);
+    const days = Math.max(1, Math.ceil((dropDate - pickupDate) / (1000 * 60 * 60 * 24)));
+
+    let image = '', price = '', description = '', rate = 0;
+    if (b.carModel === 'Swift') {
+      image = './Swift.png';
+      rate = 2500;
+      price = '₹2500 per day';
+      description = 'Manual, 4+1 seater, Petrol';
+    } else if (b.carModel === 'Virtus') {
+      image = './virtus.png';
+      rate = 3500;
+      price = '₹3500 per day';
+      description = 'Manual, 5-seater, Diesel';
+    } else if (b.carModel === 'Ecosport') {
+      image = './Ecosport.avif';
+      rate = 4500;
+      price = '₹4500 per day';
+      description = 'Automatic, 5-seater, Petrol';
+    }
+
+    const total = rate * days;
+
+    document.getElementById("output").innerHTML = `
+      <strong>Name:</strong> ${b.name}<br>
+      <strong>Phone:</strong> ${b.phone}<br>
+      <strong>Pickup Date:</strong> ${b.pickup}<br>
+      <strong>Drop Date:</strong> ${b.drop}<br>
+      <strong>City:</strong> ${b.city}<br>
+      <strong>Email:</strong> ${b.email}<br>
+      <strong>Car:</strong> ${b.carModel}<br>
+      <strong>Rental Days:</strong> ${days} day(s)<br>
+      <strong>Total Price:</strong> ₹${total.toLocaleString()}
+    `;
+
+    if (image) {
+      document.getElementById("carPreview").innerHTML = `
+        <img src="${image}" alt="${b.carModel}" />
+        <div class="price-tag">${price}</div>
+        <div><strong>Description:</strong> ${description}</div>`;
+    }
+  }
+
+  function confirmBooking() {
+    alert("Booking confirmed! Proceeding to payment...");
+    // Example: window.location.href = "payment.html";
+  }
+
+  window.onload = displayBooking;
+</script>
+
+</body>
+</html>

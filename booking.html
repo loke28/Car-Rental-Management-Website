@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #333;
+            background-image: url('./bg.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            color:black;
+        }
+        nav {
+            background-color: #0056b3;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 70px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 500px;
+        }
+        .form-group input, .form-group select {
+            padding: 15px 10px;
+            font-size: 16px;
+            width: 50%;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            flex: 1 1 250px;
+            outline: none;
+        }
+        .availability-btn {
+            background-color: red;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px;
+            margin-top: 25px;
+            width: 50%;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .availability-btn:hover {
+            background-color: darkred;
+        }
+        #result {
+            margin: 20px auto;
+            width: 60%;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: lightblue;
+        }
+        footer {
+      background-color: #0d6efd;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+    }
+    </style>
+</head>
+<body>
+
+<nav>
+    <img src="./logo.jpg" height="50px" style="position:absolute; top:10%; left:10px; transform:translateY(-50%); width:80px;"/>
+    <h1 style="position:absolute; top:7%; left:100px; transform:translateY(-50%); width:80px;">Car Deal</h1>
+    <a href="index.html" style="margin-top:50px;">Home</a>
+    <a href="about.html" style="margin-top:50px;">About Us</a>
+    <a href="service.html" style="margin-top:50px;">Services</a>
+    <a href="./booking.html" style="margin-top:50px;">Rent Now</a>
+    <a href="contact.html" style="margin-top:50px;">Contact</a>
+    <a href="./sign up.html"style="margin-top:50px;">Sign up</a>
+</nav>
+
+<form onsubmit="checkAvailability(event)">
+    <div class="form-group" style="width:600px; margin-left:30%; margin-top:20px;">
+        <input type="text" id="name" placeholder="Name" required>
+    </div>
+    <div class="form-group" style="width:600px; margin-left:30%; margin-top:20px;">
+        <input type="text" id="phone" placeholder="Phone Number" required>
+    </div>
+    <div class="form-group" style="width:600px; margin-left:30%; margin-top:20px;">
+        <input type="date" id="pickup" required>
+        <input type="date" id="drop" required>
+        <select id="city" required>
+            <option disabled selected>Select your City</option>
+            <option>Chennai</option>
+            <option>Coimbatore</option>
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+        </select>
+        <select id="carType" required onchange="updateCarModels()">
+            <option value="">Select Car Type</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Hatchback">Hatchback</option>
+            <option value="Compact SUV">Compact SUV</option>
+        </select>
+        <select id="carModel" required>
+            <option value="">Select Car Model</option>
+        </select>
+    </div>
+    <div class="form-group" style="width:600px; margin-left:30%; margin-top:20px;">
+        <input type="email" id="email" placeholder="E-mail" required>
+    </div>
+    <button class="availability-btn" type="submit" style="width:600px; margin-left:30%; margin-top:20px;">Check Availability</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+    const carData = {
+        "Sedan": ["Virtus GT"],
+        "Hatchback": ["Swift"],
+        "Compact SUV": ["Ecosport"]
+    };
+
+    const unavailableData = [
+        { car: "Swift", date: "2025-08-10" },
+        { car: "Virtus GT", date: "2025-08-15" },
+        { car: "Ecosport", date: "2025-08-05" }
+    ];
+
+    function updateCarModels() {
+        const typeSelect = document.getElementById("carType");
+        const modelSelect = document.getElementById("carModel");
+        const selectedType = typeSelect.value;
+
+        modelSelect.innerHTML = '<option value="">Select Car Model</option>';
+
+        if (selectedType && carData[selectedType]) {
+            carData[selectedType].forEach(model => {
+                const option = document.createElement("option");
+                option.value = model;
+                option.textContent = model;
+                modelSelect.appendChild(option);
+            });
+        }
+    }
+
+    function checkAvailability(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+        const pickup = document.getElementById("pickup").value;
+        const drop = document.getElementById("drop").value;
+        const city = document.getElementById("city").value;
+        const email = document.getElementById("email").value;
+        const carModel = document.getElementById("carModel").value;
+
+        const isUnavailable = unavailableData.some(item =>
+            item.car === carModel && item.date === pickup
+        );
+
+        const bookingDetails = {
+            name,
+            phone,
+            pickup,
+            drop,
+            city,
+            email,
+            carModel
+        };
+
+        localStorage.setItem("booking", JSON.stringify(bookingDetails));
+
+        if (isUnavailable) {
+            document.getElementById("result").innerHTML =
+                `<strong>${carModel}</strong> is NOT available on <strong>${pickup}</strong>. <a href='index.html' style="color:blue;text-decoration:none;" >View Other Cars</a>`;
+        } else {
+            // Redirect to dummy payment
+            window.location.href = "payment.html";
+        }
+    }
+</script>
+  <footer>
+    &copy; 2025 ProCar Rentals. All rights reserved.
+  </footer>
+
+</body>
+</html>

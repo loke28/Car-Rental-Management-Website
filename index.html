@@ -1,0 +1,448 @@
+<DOCTYPE html!>
+    <html lang="en">
+        <head>
+              <meta charset="UTF-8">
+              <title>Car Rental Management</title>
+        </head>
+
+        <body>
+            <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #333;
+      color: #333;
+    }
+    body {
+      background-image: url('./bg.jpg');
+      background-size:cover; /* or 'contain' */
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+
+    header {
+      background-color: #007bff;
+      padding: 20px 0;
+      text-align: center;
+      color: white;
+    }
+
+    nav {
+      background-color: #0056b3;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 10px ;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 70px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+    #cars {
+      background-color: #111111;
+      padding: 50px;
+      border-radius: 10px;
+      width:280;
+      height:280;
+      margin-top:50;
+      margin-left:130px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h3 {
+      color: rgb(27, 26, 26);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: rgb(14, 14, 14);
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1000px;
+    }
+
+    .car-card {
+      background-color: #d0c6c6;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+      margin-left:1000
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .car-card img {
+      object-fit: contain;
+      margin-top:25px; 
+      position:relative; 
+      bottom:1px;
+      width:250;
+      height:250;
+      left:25px
+    }
+    booking-container {
+      max-width: 600px;
+      width: 100%;
+      background-color: #b5b3b3;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      align-items: center;
+      }
+      .login-box{
+      border: 2px solid #f6f7f4;    /* Adds the box */
+      padding: 15px;             /* Adds space inside the box */
+      background-color:rgb(245, 238, 245); /* Optional: box background */
+      color: #111111;               /* Optional: text color */
+      border-radius: 15px;        /* Optional: rounded corners */
+      font-family: Arial, sans-serif;
+      position:relative; 
+      bottom:-150px;
+      width:350;
+      height:350;
+      left:600px;
+      border-radius: 8px;       
+      }
+      .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 15px 10px;
+      font-size: 16px;
+      position:relative;
+      width:50%;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      flex: 1 1 250px;
+      outline: none;
+      bottom:-50;
+    }
+
+    .form-group input::placeholder,
+    .form-group select {
+      color: #999;
+      position: relative;
+      width:50px;
+    }
+
+    .booking-btn {
+      background-color: #1f1f1e;
+      color: rgb(205, 196, 196);
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      bottom:-50;
+      margin-left:40;
+    }
+
+    .booking-btn:hover {
+      background-color: #0b0b0b;
+    }
+    .car-box {
+      border: 2px solid #090909;    /* Adds the box */
+      padding: 15px;             /* Adds space inside the box */
+      background-color:rgb(19, 19, 19); /* Optional: box background */
+      color: #eddddd;               /* Optional: text color */
+      border-radius: 8px;        /* Optional: rounded corners */
+      font-family: Arial, sans-serif;
+      margin-top:25px; 
+      position:relative; 
+      width:350;
+      height:350;
+      left:25px;
+      
+    }
+    .gear-box{
+       border: 2px solid #333;    /* Adds the box */
+      padding: 15px;             /* Adds space inside the box */
+      background-color:white; /* Optional: box background */
+      color: #101010;               /* Optional: text color */
+      border-radius: 8px;        /* Optional: rounded corners */
+      font-family: Arial, sans-serif;
+      margin-top:25px; 
+      position:relative; 
+      bottom:890px;
+      width:30;
+      height:30;
+      left: 160px;
+    }
+        .seat-box{
+       border: 2px solid #333;    /* Adds the box */
+      padding: 15px;             /* Adds space inside the box */
+      background-color:white; /* Optional: box background */
+      color: #101010;               /* Optional: text color */
+      border-radius: 8px;        /* Optional: rounded corners */
+      font-family: Arial, sans-serif;
+      margin-top:25px; 
+      position:relative; 
+      bottom:1000px;
+      width:30;
+      height:30;
+      left: 40px;
+    }
+    .fuel-box{
+       border: 2px solid #333;    /* Adds the box */
+      padding: 15px;             /* Adds space inside the box */
+      background-color:white; /* Optional: box background */
+      color: #101010;               /* Optional: text color */
+      border-radius: 8px;        /* Optional: rounded corners */
+      font-family: Arial, sans-serif;
+      margin-top:25px; 
+      position:relative; 
+      bottom:900px;
+      width:30;
+      height:30;
+      left: 40px;
+    }
+    .rent-box{
+       border: 2px solid #333;    /* Adds the box */
+      padding: 15px;             /* Adds space inside the box */
+      background-color:white; /* Optional: box background */
+                 /* Optional: text color */
+      border-radius: 8px;        /* Optional: rounded corners */
+      font-family: Arial, sans-serif;
+      margin-top:25px; 
+      position:relative; 
+      bottom:900px;
+      width:100;
+      height:30;
+      left: 100px;
+      
+    }
+    footer {
+      background-color: #0d6efd;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+    }
+
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+  <nav>
+    <p>
+        <img src="./logo.jpg" height="50px;" style="position: absolute;
+      top: 10%;
+      left: 10px;
+      transform: translateY(-50%);
+      width: 80px;"/> 
+        <h1  style="position: absolute;top: 7%;left: 100px;transform: translateY(-50%);width: 80px;" >Car Deal</h1>
+    </p>
+    <a href="index.html" style="margin-top:50px;">Home</a>
+    <a href="about.html" style="margin-top:50px;">About Us</a>
+    <a href="service.html" style="margin-top:50px;">Services</a>
+    <a href="./booking.html" style="margin-top:50px;">Rent Now</a>
+    <a href="contact.html" style="margin-top:50px;">Contact</a>
+    <a href= "#cars"style="margin-top:50px;">Cars</a>
+    <a href="./sign up.html"style="margin-top:50px;">Sign up</a>
+    
+  </nav>
+  <div class="booking-container">
+    <body>
+        <script>
+    // Function to store a new user during sign-up
+    function signUp(name, email) {
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      const exists = users.find(u => u.email === email);
+      if (exists) {
+        alert("User already exists. Please login.");
+        window.location.href = "index.html#cars";
+      } else {
+        users.push({ name, email });
+        localStorage.setItem("users", JSON.stringify(users));
+        alert("Account created. Redirecting to cars section.");
+        window.location.href = "index.html#cars";
+      }
+    }
+
+    // Function to login
+    function login(email) {
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      const exists = users.find(u => u.email === email);
+      if (exists) {
+        alert("Login successful. Redirecting to cars section.");
+        window.location.href = "index.html#cars";
+      } else {
+        alert("User does not exist. Please sign up first.");
+        window.location.href = "sign up.html";
+      }
+    }
+
+    // Attach login logic to the login form button
+    document.addEventListener("DOMContentLoaded", function() {
+      const loginBtn = document.querySelector(".booking-btn");
+      if (loginBtn) {
+        loginBtn.addEventListener("click", function(event) {
+          event.preventDefault();
+          const emailInput = document.querySelector('input[placeholder="E-mail"]');
+          if (emailInput && emailInput.value) {
+            login(emailInput.value.trim());
+          } else {
+            alert("Please enter your email.");
+          }
+        });
+      }
+    });
+  </script>
+  <form>
+    <div class="login-box">
+      <h1> Login to Your Account </h1>
+      <input type="text" placeholder="Name" style="position:relative;width:300;height:50;border-radius: 15px; ">
+      <input type="text" placeholder="E-mail" style="position:relative;width:300;bottom:-20;align-items:center;height:50;border-radius: 15px;">
+      <p style="margin-top:120;text-align:center">No account?</p>
+      <a href="./sign up.html" style="margin-left:150;color:blue;text-decoration: none;">Sign up</a>
+      </div>
+      <div>
+    <button class="booking-btn" type="submit"style="position:relative;width:200;left:640;margin-top:-30;">
+      <a href="#cars" style="color:white;text-decoration: none;">Login</a></button>
+      </div>
+  </form>
+            <div id="cars" class="car-box" style="bottom:-150;left:10">
+            <img src="./Swift.png" height="100" style="position:relative;width:250;height:250;left: 20px;"/> 
+            </div>
+            <div class="car-box" style="bottom:260;left:570;">
+            <img src="./virtus.png" height="100" style= "position:relative; bottom:-40px;width:250;height:250;left:50"/>
+            </div>
+            <div class="car-box" id="car-list" style="bottom:670;left:1000">
+            <img src="./Ecosport.avif" height="100" style= "position:relative; bottom:-50px;width:250;height:250;left:50"/>
+            </div>    
+            <h3 style="position:relative;bottom:1050px; left:190px;color:white;">Swift <br />
+            </h3>
+          
+            <h3 style="position:relative;bottom:1095px; left:620px;color:white;">Virtus <br />
+            </h3>
+            
+             <h3 style="position:relative;bottom:1135px; left:1050px;color:white;">Ecosport<br />
+            </h3>
+            </div>
+            <div class="gear-box" id="gear-list">
+            <h4 style="position:relative;bottom:px; left:-12px;"> Manual</h4>
+            <img src="./manual.webp" style="position: relative; bottom:70px;width:20;height:20;left:-10" />
+            </div>
+             <div class="seat-box" id="seat-list" style="left:230;bottom:979px;">
+              <h4 style="position:relative;bottom:13px; left:-12px;">4+1 seater</h4>
+              <img src="./seat.png" style="position: relative; bottom:90px;width:15;height:15;left:-10" />
+             </div>
+              <div class="fuel-box" id="fuel-list" style="left:300;bottom: 1067px;">
+              <h4 style="position:relative;bottom:13px; left:-12px;">Petrol</h4>
+              <img src="./petrol.png" style="position: relative; bottom:70px;width:15;height:15;left:-10" />
+             </div>
+             <div class="rent-box" id="left-list" style="left:370;bottom: 1155px;">
+              <h4 style="position:relative;bottom:35;left:-12;color:black">2500 per day</h4>
+              <a href="./booking.html" style="position:relative;bottom:40px; left:-12px;text-decoration: none; color: #cc3030;">Rent Now
+              </a>
+             </div>
+             </div>
+            <div class="gear-box" id="gear-list" style="position:relative;left:590;bottom:1243px;">
+            <h4 style="position:relative;bottom:px; left:-12px;"> Manual</h4>
+            <img src="./manual.webp" style="position: relative; bottom:70px;width:20;height:20;left:-10" />
+            </div>
+             <div class="seat-box" id="seat-list" style="position:realtive;left:660;bottom:1332px;">
+              <h4 style="position:relative;bottom:13px; left:-12px;">4+1 seater</h4>
+              <img src="./seat.png" style="position: relative; bottom:90px;width:15;height:15;left:-10" />
+             </div>
+              <div class="fuel-box" id="fuel-list" style="position:relative;left:730;bottom: 1420px;">
+              <h4 style="position:relative;bottom:13px; left:-12px;">Petrol</h4>
+              <img src="./petrol.png" style="position: relative; bottom:70px;width:15;height:15;left:-10" />
+             </div>
+             <div class="rent-box" id="left-list" style="left:800;bottom: 1510px;">
+              <h4 style="position:relative;bottom:35;left:-12">3500 per day</h4>
+              <a href="./booking.html" style="position:relative;bottom:40px; left:-12px; color: #cc3030;text-decoration: none;">Rent Now
+              </a>
+              <div class="gear-box" id="gear-list" style="position:relative;left:200px;bottom:118px;">
+            <h4 style="position:relative;bottom:px; left:-12px;"> Manual</h4>
+            <img src="./manual.webp" style="position: relative; bottom:70px;width:20;height:20;left:-10" />
+            </div>
+              <div class="seat-box" id="seat-list" style="position:realtive;left:270;bottom: 207px;">
+              <h4 style="position:relative;bottom:13px; left:-12px;">4+1 seater</h4>
+              <img src="./seat.png" style="position: relative; bottom:90px;width:15;height:15;left:-10" />
+             </div>
+              <div class="fuel-box" id="fuel-list" style="position:relative;left:340;bottom: 295px;">
+              <h4 style="position:relative;bottom:13px; left:-12px;">Petrol</h4>
+              <img src="./petrol.png" style="position: relative; bottom:70px;width:15;height:15;left:-10" />
+             </div>
+             <div class="rent-box" id="left-list" style="left:410;bottom:384px;">
+              <h4 style="position:relative;bottom:35;left:-12">4500 per day</h4>
+              <a href="./booking.html" style="position:relative;bottom:40px; left:-12px; color: #cc3030;text-decoration: none;">Rent Now
+              </a>
+             </div>
+            </div>
+            
+               <script>
+  function loginUser() {
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    // Example simple check (replace with real validation if using backend)
+    const storedEmail = localStorage.getItem("signedUpEmail");
+    const storedPassword = localStorage.getItem("signedUpPassword");
+
+    if (email === storedEmail && password === storedPassword) {
+      localStorage.setItem("loggedInUser", email);  // ✅ Store login status
+      alert("Login successful!");
+      window.location.href = "booking.html";          // ✅ Redirect to home or booking
+      return false; // Prevent form submission
+    } else {
+      alert("Invalid email or password.");
+      return false; // Prevent form submission
+    }
+  }
+
+    if (user) {
+      // ✅ Already logged in → go to booking page
+      window.location.href = "booking.html";
+    } else {
+      // ❌ Not logged in → ask to login
+      alert("⚠️ Please login or sign up to rent a car.");
+      window.location.href = "inde.html.html";
+    }
+    </script>
+             <footer>
+    &copy; 2025 ProCar Rentals. All rights reserved.
+  </footer>
+            </body>
+            </html>
+            
+            

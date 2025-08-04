@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - ProCar Rentals</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      height: 100%;
+      color:black;
+    }
+   body {
+      background-image: url('./bg.jpg');
+      background-size:cover; /* or 'contain' */
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+    nav {
+            background-color: #0056b3;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 70px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+
+   
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+      max-width: 750px;
+      margin: auto;
+      padding: 40px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    .contact-content h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: -10px;
+    }
+
+    form button:hover {
+      background-color: #0056b3;
+    }
+
+    .contact-info {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .contact-info p {
+      font-size: 16px;
+      margin: 5px 0;
+    }
+    footer {
+      background-color: #0d6efd;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-content {
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <nav>
+    <img src="./logo.jpg" height="50px" style="position:absolute; top:10%; left:10px; transform:translateY(-50%); width:80px;"/>
+    <h1 style="position:absolute; top:7%; left:100px; transform:translateY(-50%); width:80px;">Car Deal</h1>
+    <a href="index.html" style="margin-top:50px;">Home</a>
+    <a href="about.html" style="margin-top:50px;">About Us</a>
+    <a href="service.html" style="margin-top:50px;">Services</a>
+    <a href="./booking.html" style="margin-top:50px;">Rent Now</a>
+    <a href="contact.html" style="margin-top:50px;">Contact</a>
+    <a href="./sign up.html"style="margin-top:50px;">Sign up</a>
+</nav>
+
+  <div class="bg-container">
+    <div class="contact-content">
+      <h2>Contact ProCar Rentals</h2>
+      <form action="#" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <input type="tel" name="phone" placeholder="Your Phone Number" />
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <p>📍 Location: Chennai, Tamil Nadu, India</p>
+        <p>📞 Phone: +91 98765 43210</p>
+        <p>📧 Email: support@procarrentals.com</p>
+      </div>
+    </div>
+  </div>
+    <footer>
+    &copy; 2025 ProCar Rentals. All rights reserved.
+  </footer>
+
+</body>
+</html>
